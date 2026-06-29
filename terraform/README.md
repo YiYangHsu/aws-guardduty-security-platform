@@ -19,7 +19,7 @@ No AWS security resources are deployed yet.
 Basic workflow:
 
 ```bash
-terraform init
-terraform fmt
-terraform validate
+terraform init     #initializes the working directory and installs the required provider plugins
+terraform fmt      #format to standard style
+terraform validate #syntax and arguments are valid
 terraform plan

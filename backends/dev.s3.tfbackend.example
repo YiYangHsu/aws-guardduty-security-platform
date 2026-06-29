@@ -1,0 +1,6 @@
+bucket       = "bucket"
+key          = "bucket/path/terraform.tfstate"
+region       = "us-east-1"
+profile      = "guardduty-lab"
+use_lockfile = true
+encrypt      = true

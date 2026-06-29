@@ -1,0 +1,6 @@
+aws_region   = "us-east-1"
+aws_profile  = "guardduty-lab"
+project_name = "aws-guardduty-security-platform"
+environment  = "dev"
+owner        = "YiYangHsu"
+

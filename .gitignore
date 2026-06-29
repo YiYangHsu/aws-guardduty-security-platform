@@ -6,6 +6,7 @@
 .terraform/
 
 # Terraform state files
+**/.terraform/*
 *.tfstate
 *.tfstate.*
 
@@ -16,6 +17,10 @@ crash.*.log
 # Terraform variable files that may contain secrets
 *.tfvars
 *.tfvars.json
+
+# Terraform backend config files
+*.tfbackend
+!*.tfbackend.example
 
 # Terraform override files
 override.tf
@@ -53,6 +58,8 @@ tfplan
 
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
 
 # =========================
 # Binary/build files
