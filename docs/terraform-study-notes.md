@@ -26,3 +26,16 @@ One important lesson was that **Terraform backend configuration cannot use varia
 * Understand the Terraform workflow.
 * Explain the purpose of providers, backends, variables, and outputs.
 * Know why remote state and state locking are important.
+
+## Week 3 Terraform Study Notes
+
+### Resource
+
+A Terraform resource creates, updates, or deletes infrastructure.
+
+Example:
+
+```hcl
+resource "aws_guardduty_detector" "main" {
+  enable = true
+}

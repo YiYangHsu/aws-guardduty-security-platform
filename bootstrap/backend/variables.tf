@@ -27,7 +27,6 @@ variable "environment" {
   }
 }
 
-
 variable "owner" {
   description = "Owner of the project resources."
   type        = string

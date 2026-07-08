@@ -45,3 +45,8 @@ variable "allowed_account_id" {
     error_message = "allowed_account_id must be empty or a 12-digit AWS account ID."
   }
 }
+
+variable "alert_email" {
+  description = "Email address that will receive GuardDuty alert notifications from SNS."
+  type        = string
+}

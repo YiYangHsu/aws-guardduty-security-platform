@@ -32,3 +32,23 @@ output "common_tags" {
   description = "Common tags applied to project resources."
   value       = local.common_tags
 }
+
+output "guardduty_detector_id" {
+  description = "GuardDuty detector ID"
+  value       = aws_guardduty_detector.main.id
+}
+
+output "guardduty_status" {
+  description = "Guardduty enabled status"
+  value       = aws_guardduty_detector.main.enable
+}
+
+output "securityhub_account_id" {
+  description = "AWS account ID where Security Hub is enabled."
+  value       = aws_securityhub_account.main.id
+}
+
+output "securityhub_enabled" {
+  description = "Indicates that Security Hub is managed by Terraform."
+  value       = true
+}

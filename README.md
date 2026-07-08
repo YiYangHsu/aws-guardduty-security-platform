@@ -53,3 +53,42 @@ AWS Provider
 AWS Account Identity Check
       ↓
 S3 Remote State Backend
+
+## Week 3 Progress
+
+Completed:
+
+- Enabled Amazon GuardDuty using Terraform
+- Added GuardDuty detector resource
+- Added Terraform outputs for GuardDuty
+- Verified GuardDuty with Terraform output
+- Verified GuardDuty with AWS CLI
+- Verified GuardDuty in the AWS Console
+- Documented GuardDuty purpose and architecture role
+
+Current architecture:
+
+```text
+AWS Account
+     ↓
+GuardDuty
+
+## Week 4 Progress
+
+Completed:
+
+- Enabled AWS Security Hub with Terraform
+- Connected GuardDuty findings to Security Hub
+- Added Security Hub Terraform outputs
+- Verified Security Hub from AWS CLI
+- Verified Security Hub from AWS Console
+- Optionally generated a GuardDuty sample finding for validation
+
+Current architecture:
+
+```text
+AWS Account
+     ↓
+GuardDuty
+     ↓
+Security Hub
