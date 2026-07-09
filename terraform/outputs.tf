@@ -52,3 +52,19 @@ output "securityhub_enabled" {
   description = "Indicates that Security Hub is managed by Terraform."
   value       = true
 }
+
+output "guardduty_alert_sns_topic_arn" {
+  description = "SNS topic ARN for GuardDuty alert notifications."
+  value       = aws_sns_topic.guardduty_alerts.arn
+}
+
+output "guardduty_eventbridge_rule_name" {
+  description = "EventBridge rule name that captures GuardDuty findings."
+  value       = aws_cloudwatch_event_rule.guardduty_findings.name
+}
+
+output "guardduty_alert_email_subscription" {
+  description = "Email endpoint configured for GuardDuty alerts."
+  value       = var.alert_email
+  sensitive   = true
+}

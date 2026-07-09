@@ -5,3 +5,4 @@ environment  = "dev"
 owner        = "your-name"
 
 allowed_account_id = "123456789012"
+alert_email = "your-email@example.com"

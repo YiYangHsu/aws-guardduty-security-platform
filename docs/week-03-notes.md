@@ -27,3 +27,9 @@ Terraform Apply: Success
 AWS Console: Enabled
 
 AWS CLI: Detector listed
+## Architecture
+
+```text
+AWS Account
+     ↓
+GuardDuty

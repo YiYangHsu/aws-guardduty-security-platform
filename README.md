@@ -92,3 +92,27 @@ AWS Account
 GuardDuty
      ↓
 Security Hub
+
+## Week 5 Progress
+
+Completed:
+
+- Created SNS topic for GuardDuty alerts
+- Added email subscription for notifications
+- Created EventBridge rule for GuardDuty findings
+- Connected EventBridge rule to SNS topic
+- Added SNS topic policy for EventBridge publishing
+- Tested SNS email delivery
+- Generated GuardDuty sample finding
+- Validated GuardDuty alert pipeline
+
+Current architecture:
+
+```text
+GuardDuty Finding
+      ↓
+EventBridge
+      ↓
+SNS
+      ↓
+Email Alert

@@ -39,3 +39,38 @@ Example:
 resource "aws_guardduty_detector" "main" {
   enable = true
 }
+
+## Week 5 Terraform Study Notes
+
+### EventBridge Rule
+
+An EventBridge rule matches events using an event pattern.
+
+In this project, the rule matches GuardDuty findings.
+
+### EventBridge Target
+
+An EventBridge target is where the matched event is sent.
+
+In this project, the target is an SNS topic.
+
+### SNS Topic
+
+An SNS topic is a notification channel.
+
+Subscribers receive messages published to the topic.
+
+### Resource-Based Policy
+
+The SNS topic policy allows EventBridge to publish messages to the topic.
+
+### Terraform Concepts Practiced
+
+- Event pattern using jsonencode
+- SNS topic resource
+- SNS email subscription
+- IAM policy document data source
+- Resource-based policy
+- EventBridge rule
+- EventBridge target
+- Terraform outputs
