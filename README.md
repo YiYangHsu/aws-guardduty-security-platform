@@ -116,3 +116,30 @@ EventBridge
 SNS
       ↓
 Email Alert
+
+## Week 6 Progress
+
+Completed:
+
+- Added incident response Lambda function
+- Created Lambda IAM execution role
+- Added CloudWatch Logs permissions
+- Created Lambda CloudWatch log group
+- Connected EventBridge GuardDuty rule to Lambda
+- Added Lambda invoke permission for EventBridge
+- Tested Lambda manually
+- Generated GuardDuty sample finding
+- Verified Lambda processing in CloudWatch Logs
+
+Current architecture:
+
+```text
+GuardDuty Finding
+      ↓
+EventBridge Rule
+      ↓
+┌───────────────┬────────────────────┐
+│               │                    │
+SNS Email       Incident Response Lambda
+│               │                    │
+Email Alert     CloudWatch Logs

@@ -67,3 +67,7 @@ Thumbs.db
 
 *.exe
 *.dll
+
+# Lambda build artifacts
+terraform/build/
+response.json

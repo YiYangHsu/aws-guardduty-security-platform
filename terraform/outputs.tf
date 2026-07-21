@@ -68,3 +68,18 @@ output "guardduty_alert_email_subscription" {
   value       = var.alert_email
   sensitive   = true
 }
+
+output "incident_response_lambda_name" {
+  description = "Name of the incident response Lambda function."
+  value       = aws_lambda_function.incident_response.function_name
+}
+
+output "incident_response_lambda_arn" {
+  description = "ARN of the incident response Lambda function."
+  value       = aws_lambda_function.incident_response.arn
+}
+
+output "incident_response_log_group_name" {
+  description = "CloudWatch log group for the incident response Lambda."
+  value       = aws_cloudwatch_log_group.incident_response_lambda.name
+}

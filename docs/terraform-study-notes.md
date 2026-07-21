@@ -74,3 +74,38 @@ The SNS topic policy allows EventBridge to publish messages to the topic.
 - EventBridge rule
 - EventBridge target
 - Terraform outputs
+
+### Week 6 Terraform Study Notes
+
+### Lambda Function
+
+Terraform can deploy AWS Lambda functions using the `aws_lambda_function` resource.
+
+A Lambda function needs:
+
+- Function name
+- Runtime
+- Handler
+- IAM execution role
+- Deployment package
+
+### Archive Provider
+
+The archive provider packages Lambda source code into a zip file.
+
+### IAM Role
+
+The Lambda execution role allows Lambda to access AWS services.
+
+In this project, Lambda needs permission to write logs to CloudWatch Logs.
+
+### Lambda Permission
+
+`aws_lambda_permission` allows another AWS service to invoke the Lambda function.
+
+In this project:
+
+```text
+EventBridge
+      ↓
+Lambda

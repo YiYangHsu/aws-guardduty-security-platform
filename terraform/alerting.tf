@@ -1,12 +1,12 @@
 resource "aws_sns_topic" "guardduty_alerts" {
-    name = "${local.name_prefix}-guardduty-alerts"
+  name = "${local.name_prefix}-guardduty-alerts"
 
-    tags = merge(
-        local.common_tags,
-        {
-            Name = "${local.name_prefix}-guardduty-alerts"
-        }
-    )
+  tags = merge(
+    local.common_tags,
+    {
+      Name = "${local.name_prefix}-guardduty-alerts"
+    }
+  )
 }
 
 resource "aws_sns_topic_subscription" "guardduty_email" {

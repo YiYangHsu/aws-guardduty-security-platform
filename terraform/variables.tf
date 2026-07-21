@@ -50,3 +50,9 @@ variable "alert_email" {
   description = "Email address that will receive GuardDuty alert notifications from SNS."
   type        = string
 }
+
+variable "lambda_log_retention_days" {
+  description = "Number of days to retain logs for the incident response lambda."
+  type        = number
+  default     = 14
+}
