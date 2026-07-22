@@ -71,3 +71,7 @@ Thumbs.db
 # Lambda build artifacts
 terraform/build/
 response.json
+
+# Local test results
+tests/results/
+*-response.json

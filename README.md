@@ -143,3 +143,33 @@ EventBridge Rule
 SNS Email       Incident Response Lambda
 │               │                    │
 Email Alert     CloudWatch Logs
+
+## Week 7 Progress
+
+Completed:
+
+- Refactored GuardDuty alert routing
+- Removed direct EventBridge-to-SNS delivery
+- Added an urgent SNS notification topic
+- Gave Lambda least-privilege SNS publish permission
+- Added GuardDuty severity classification
+- Added readable SNS alert messages
+- Added low, medium, high, and critical test events
+- Validated standard and urgent notification paths
+
+Current architecture:
+
+```text
+GuardDuty
+   ├── Security Hub
+   │
+   └── EventBridge
+           ↓
+       Incident Response Lambda
+           ↓
+       Severity Classification
+           ↓
+       ┌────────────┬──────────────┬─────────────────┐
+       │ Low        │ Medium       │ High/Critical   │
+       │ Logs only  │ Standard SNS │ Urgent SNS      │
+       └────────────┴──────────────┴─────────────────┘

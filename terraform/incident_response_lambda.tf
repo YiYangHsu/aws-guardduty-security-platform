@@ -67,13 +67,16 @@ resource "aws_lambda_function" "incident_response" {
 
   environment {
     variables = {
-      PROJECT_NAME = var.project_name
-      ENVIRONMENT  = var.environment
+      PROJECT_NAME             = var.project_name
+      ENVIRONMENT              = var.environment
+      STANDARD_ALERT_TOPIC_ARN = aws_sns_topic.guardduty_alerts.arn
+      URGENT_ALERT_TOPIC_ARN   = aws_sns_topic.guardduty_urgent_alerts.arn
     }
   }
 
   depends_on = [
     aws_iam_role_policy_attachment.incident_response_lambda_basic,
+    aws_iam_role_policy.incident_response_lambda_sns_publish,
     aws_cloudwatch_log_group.incident_response_lambda
   ]
 
@@ -101,4 +104,26 @@ resource "aws_cloudwatch_event_target" "guardduty_findings_to_lambda" {
   depends_on = [
     aws_lambda_permission.allow_eventbridge_guardduty
   ]
+}
+
+data "aws_iam_policy_document" "incident_response_lambda_sns_publish" {
+  statement {
+    sid    = "AllowPublishingGuardDutyAlerts"
+    effect = "Allow"
+
+    actions = [
+      "sns:Publish"
+    ]
+
+    resources = [
+      aws_sns_topic.guardduty_alerts.arn,
+      aws_sns_topic.guardduty_urgent_alerts.arn
+    ]
+  }
+}
+
+resource "aws_iam_role_policy" "incident_response_lambda_sns_publish" {
+  name   = "${local.name_prefix}-incident-response-sns-publish"
+  role   = aws_iam_role.incident_response_lambda.id
+  policy = data.aws_iam_policy_document.incident_response_lambda_sns_publish.json
 }

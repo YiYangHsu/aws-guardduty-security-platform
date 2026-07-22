@@ -109,3 +109,27 @@ In this project:
 EventBridge
       ↓
 Lambda
+
+## Week 7 Terraform Study Notes
+
+### Infrastructure Refactoring
+
+Terraform can update an existing architecture, not only create new resources.
+
+Week 7 removes the direct EventBridge-to-SNS target and makes Lambda responsible for alert routing.
+
+### Plan Review
+
+The Week 7 plan intentionally includes resource destruction:
+
+- Old EventBridge SNS target
+- Old SNS topic policy
+
+These removals must be reviewed before apply.
+
+### Least Privilege IAM
+
+The Lambda role receives only:
+
+```text
+sns:Publish

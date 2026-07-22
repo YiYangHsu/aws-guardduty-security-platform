@@ -83,3 +83,19 @@ output "incident_response_log_group_name" {
   description = "CloudWatch log group for the incident response Lambda."
   value       = aws_cloudwatch_log_group.incident_response_lambda.name
 }
+
+output "guardduty_urgent_sns_topic_arn" {
+  description = "SNS topic ARN for high and critical GuardDuty alerts."
+  value       = aws_sns_topic.guardduty_urgent_alerts.arn
+}
+
+output "guardduty_severity_routing" {
+  description = "Summary of the GuardDuty severity routing workflow."
+
+  value = {
+    low      = "CloudWatch Logs only"
+    medium   = "Standard SNS email"
+    high     = "Urgent SNS email"
+    critical = "Urgent SNS email"
+  }
+}

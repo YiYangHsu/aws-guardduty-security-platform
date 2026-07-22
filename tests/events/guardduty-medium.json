@@ -1,0 +1,24 @@
+{
+  "source": "manual.week7.test",
+  "detail-type": "GuardDuty Finding",
+  "account": "111122223333",
+  "region": "us-east-1",
+  "time": "2026-07-21T00:00:00Z",
+  "detail": {
+    "id": "week7-medium-test",
+    "type": "ManualTest:GuardDuty/SeverityRouting",
+    "title": "Week 7 medium severity test",
+    "description": "Synthetic event for severity routing validation.",
+    "severity": 5.0,
+    "accountId": "111122223333",
+    "region": "us-east-1",
+    "resource": {
+      "resourceType": "TestResource"
+    },
+    "service": {
+      "serviceName": "guardduty",
+      "eventFirstSeen": "2026-07-21T00:00:00Z",
+      "eventLastSeen": "2026-07-21T00:01:00Z"
+    }
+  }
+}
