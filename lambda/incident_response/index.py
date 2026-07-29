@@ -9,7 +9,35 @@ from botocore.exceptions import BotoCoreError, ClientError
 
 sns = boto3.client("sns")
 
+def log_json(event_type, payload):
+    """
+    Write one structured JSON record to CloudWatch Logs.
+
+    The event_type field helps CloudWatch Logs Insights distinguish
+    finding summaries, successful notifications, failed notifications,
+    and log-only decisions.
+    """
+    record = {
+        "event_type": event_type,
+        **payload,
+    }
+    print(
+        json.dumps(
+            record,
+            separators=(",", ":"),
+            default=str,
+        )
+    )   
+
 def get_nested_value(data, keys, default="unknown"):
+    """
+    Safely walk through nested dictionaries.
+
+    Example path:
+        detail -> resource -> resourceType
+
+    Return "unknown" if one of the levels is missing.
+    """
     current = data
 
     for key in keys:
@@ -109,6 +137,12 @@ def lambda_handler(event, context):
 
     response_action, topic_arn = choose_response(severity_label)
 
+    lambda_request_id = getattr(
+        context,
+        "aws_request_id",
+        "unknown",
+    )
+
     finding_summary = {
         "project": os.environ.get("PROJECT_NAME", "unknown"),
         "environment": os.environ.get("ENVIRONMENT", "unknown"),
@@ -152,8 +186,10 @@ def lambda_handler(event, context):
         ),
     }
 
-    print("GUARDDUTY_FINDING_SUMMARY")
-    print(json.dumps(finding_summary, indent=2, default=str))
+    log_json(
+        "GUARDDUTY_FINDING_SUMMARY",
+        finding_summary,
+    )
 
     notification_sent = False
     sns_message_id = None
@@ -172,29 +208,42 @@ def lambda_handler(event, context):
 
             notification_sent = True
 
-            print("SNS_NOTIFICATION_SENT")
-            print(
-                json.dumps(
-                    {
-                        "response_action": response_action,
-                        "severity_label": severity_label,
-                        "sns_message_id": sns_message_id,
-                    },
-                    indent=2,
-                )
+            log_json(
+                "SNS_NOTIFICATION_SENT",
+                {
+                    "finding_id": finding_summary["finding_id"],
+                    "severity_label": severity_label,
+                    "response_action": response_action,
+                    "sns_message_id": sns_message_id,
+                    "lambda_request_id": lambda_request_id,
+                },
             )
 
         except (BotoCoreError, ClientError) as error:
-            print("SNS_NOTIFICATION_FAILED")
-            print(str(error))
+            log_json(
+                "SNS_NOTIFICATION_FAILED",
+                {
+                    "finding_id": finding_summary["finding_id"],
+                    "severity_label": severity_label,
+                    "response_action": response_action,
+                    "error": str(error),
+                    "lambda_request_id": lambda_request_id,
+                },
+            )
 
             # Raise the error again so Lambda records a failed invocation.
             raise
 
     else:
-        print("NO_SNS_NOTIFICATION")
-        print(
-            "Low-severity finding was stored in CloudWatch Logs only."
+        log_json(
+            "NO_SNS_NOTIFICATION",
+            {
+                "finding_id": finding_summary["finding_id"],
+                "severity_label": severity_label,
+                "response_action": response_action,
+                "reason": "Low-severity finding logged only.",
+                "lambda_request_id": lambda_request_id,
+            },
         )
 
     return {

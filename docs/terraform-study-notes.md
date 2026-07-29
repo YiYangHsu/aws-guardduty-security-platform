@@ -133,3 +133,19 @@ The Lambda role receives only:
 
 ```text
 sns:Publish
+
+## Week 8 Terraform Study Notes
+
+### for_each
+
+`for_each` creates multiple resource instances from a map or set.
+
+Example:
+
+```hcl
+resource "aws_cloudwatch_query_definition" "guardduty_hunting" {
+  for_each = local.guardduty_hunting_queries
+
+  name         = each.value.name
+  query_string = each.value.query_string
+}

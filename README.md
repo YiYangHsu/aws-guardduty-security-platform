@@ -173,3 +173,33 @@ GuardDuty
        │ Low        │ Medium       │ High/Critical   │
        │ Logs only  │ Standard SNS │ Urgent SNS      │
        └────────────┴──────────────┴─────────────────┘
+
+## Week 8 Progress
+
+Completed:
+
+- Converted incident response logs to structured JSON
+- Added Terraform-managed CloudWatch Logs Insights queries
+- Added queries for finding severity, type, and timeline analysis
+- Added notification failure hunting
+- Investigated a GuardDuty sample finding
+- Compared GuardDuty, Lambda, and Security Hub evidence
+- Created a threat-hunting playbook
+- Created a sample investigation report
+
+Current investigation architecture:
+
+```text
+GuardDuty Finding
+      ↓
+EventBridge
+      ↓
+Incident Response Lambda
+      ↓
+Structured CloudWatch Logs
+      ↓
+Logs Insights Queries
+      ↓
+Threat Hunt
+      ↓
+Investigation Report

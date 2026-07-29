@@ -99,3 +99,12 @@ output "guardduty_severity_routing" {
     critical = "Urgent SNS email"
   }
 }
+
+output "guardduty_hunting_query_names" {
+  description = "CloudWatch Logs Insights queries for GuardDuty investigations."
+
+  value = sort([
+    for query in aws_cloudwatch_query_definition.guardduty_hunting :
+    query.name
+  ])
+}
